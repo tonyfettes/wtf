@@ -1,0 +1,15 @@
+{
+  "name": "tonyfettes/wtf",
+  "version": "0.1.0",
+  "deps": {
+    "tonyfettes/utf8": "0.1.3",
+    "tonyfettes/array": {
+      "path": "../array"
+    }
+  },
+  "readme": "README.md",
+  "repository": "",
+  "license": "Apache-2.0",
+  "keywords": [],
+  "description": ""
+}

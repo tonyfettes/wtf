@@ -1,0 +1,31 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "tonyfettes/wtf/wtf8"
+
+import(
+  "moonbitlang/core/bytes"
+)
+
+// Values
+fn buffer(capacity? : Int) -> Buffer
+
+// Errors
+
+// Types and methods
+type Buffer
+fn Buffer::capacity(Self) -> Int
+fn Buffer::length(Self) -> Int
+fn Buffer::to_wtf8(Self) -> Wtf8
+fn Buffer::write_byte(Self, Byte) -> Unit
+fn Buffer::write_bytes(Self, Bytes) -> Unit
+fn Buffer::write_bytesview(Self, @bytes.View) -> Unit
+
+type Wtf8
+#alias(codeunits)
+fn Wtf8::to_bytes(Self) -> Bytes
+fn Wtf8::to_codepoints(Self) -> FixedArray[Int]
+impl Eq for Wtf8
+
+// Type aliases
+
+// Traits
+

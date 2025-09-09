@@ -1,0 +1,33 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "tonyfettes/wtf/wtf16"
+
+import(
+  "tonyfettes/array"
+)
+
+// Values
+fn buffer(capacity? : Int) -> Buffer
+
+// Errors
+pub suberror Malformed Int
+impl Show for Malformed
+
+// Types and methods
+type Buffer
+fn Buffer::capacity(Self) -> Int
+fn Buffer::length(Self) -> Int
+fn Buffer::to_wtf16(Self) -> Wtf16
+fn Buffer::write_char(Self, Char) -> Unit
+fn Buffer::write_string(Self, String) -> Unit
+fn Buffer::write_uint16(Self, UInt16) -> Unit
+
+type Wtf16
+fn Wtf16::codeunits(Self) -> @array.ConstArray[UInt16]
+fn Wtf16::to_codepoints(Self) -> FixedArray[Int]
+fn Wtf16::to_string(Self) -> String raise Malformed
+impl Eq for Wtf16
+
+// Type aliases
+
+// Traits
+
