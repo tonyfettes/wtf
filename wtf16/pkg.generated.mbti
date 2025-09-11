@@ -3,6 +3,7 @@ package "tonyfettes/wtf/wtf16"
 
 import(
   "tonyfettes/array"
+  "tonyfettes/wtf/internal/codepoint"
 )
 
 // Values
@@ -11,21 +12,37 @@ fn buffer(capacity? : Int) -> Buffer
 // Errors
 pub suberror Malformed Int
 impl Show for Malformed
+impl ToJson for Malformed
 
 // Types and methods
 type Buffer
 fn Buffer::capacity(Self) -> Int
 fn Buffer::length(Self) -> Int
+fn Buffer::new(capacity? : Int) -> Self
 fn Buffer::to_wtf16(Self) -> Wtf16
 fn Buffer::write_char(Self, Char) -> Unit
+fn Buffer::write_codepoint(Self, @codepoint.CodePoint) -> Unit
+fn Buffer::write_codeunit(Self, UInt16) -> Unit
 fn Buffer::write_string(Self, String) -> Unit
-fn Buffer::write_uint16(Self, UInt16) -> Unit
+impl Default for Buffer
 
 type Wtf16
 fn Wtf16::codeunits(Self) -> @array.ConstArray[UInt16]
-fn Wtf16::to_codepoints(Self) -> FixedArray[Int]
+fn Wtf16::iter_codepoints(Self) -> Iter[@codepoint.CodePoint]
+#as_free_fn
+fn Wtf16::of_codepoints(FixedArray[@codepoint.CodePoint]) -> Self
+#as_free_fn
+fn Wtf16::of_codeunits(FixedArray[UInt16]) -> Self
+#as_free_fn
+fn Wtf16::of_string(String) -> Self
+fn Wtf16::to_codepoints(Self) -> FixedArray[@codepoint.CodePoint]
+fn Wtf16::to_codeunits(Self) -> FixedArray[UInt16]
 fn Wtf16::to_string(Self) -> String raise Malformed
+impl Compare for Wtf16
+impl Default for Wtf16
 impl Eq for Wtf16
+impl Hash for Wtf16
+impl ToJson for Wtf16
 
 // Type aliases
 

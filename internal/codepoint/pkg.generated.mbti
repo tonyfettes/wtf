@@ -1,0 +1,19 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "tonyfettes/wtf/internal/codepoint"
+
+// Values
+
+// Errors
+pub(all) suberror NotACodePoint
+impl Show for NotACodePoint
+impl ToJson for NotACodePoint
+
+// Types and methods
+pub(all) struct CodePoint(Int)
+fn CodePoint::inner(Self) -> Int
+impl ToJson for CodePoint
+
+// Type aliases
+
+// Traits
+

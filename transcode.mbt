@@ -1,16 +1,4 @@
 ///|
-pub typealias @wtf16.Wtf16
-
-///|
-pub typealias @wtf8.Wtf8
-
-///|
-pub typealias @wtf16.Buffer as Wtf16Buffer
-
-///|
-pub typealias @wtf8.Buffer as Wtf8Buffer
-
-///|
 pub fn wtf16_to_wtf8(wtf16 : @wtf16.Wtf16) -> @wtf8.Wtf8 {
   let wtf16 = wtf16.codeunits()
   let buf = @wtf8.buffer()
@@ -55,13 +43,13 @@ pub fn wtf8_to_wtf16(wtf8 : @wtf8.Wtf8) -> @wtf16.Wtf16 {
   loop wtf8[:] {
     [] => break
     [0x00..=0x7F as b0, .. rest] => {
-      buf.write_uint16(b0.to_uint16())
+      buf.write_codeunit(b0.to_uint16())
       continue rest
     }
     [0xC2..=0xDF as b0, b1, .. rest] => {
       let b0 = b0.to_int()
       let b1 = b1.to_int()
-      buf.write_uint16((((b0 & 0x1F) << 6) | (b1 & 0x3F)).to_uint16())
+      buf.write_codeunit((((b0 & 0x1F) << 6) | (b1 & 0x3F)).to_uint16())
       continue rest
     }
     [0xE0..=0xEF as b0, b1, b2, .. rest] => {
@@ -69,7 +57,7 @@ pub fn wtf8_to_wtf16(wtf8 : @wtf8.Wtf8) -> @wtf16.Wtf16 {
       let b1 = b1.to_int()
       let b2 = b2.to_int()
       let c = ((b0 & 0x0F) << 12) | ((b1 & 0x3F) << 6) | (b2 & 0x3F)
-      buf.write_uint16(c.to_uint16())
+      buf.write_codeunit(c.to_uint16())
       continue rest
     }
     [0xF0..=0xF4 as b0, b1, b2, b3, .. rest] => {
@@ -84,8 +72,8 @@ pub fn wtf8_to_wtf16(wtf8 : @wtf8.Wtf8) -> @wtf16.Wtf16 {
       let v = c - 0x10000
       let high = 0xD800 + ((v >> 10) & 0x3FF)
       let low = 0xDC00 + (v & 0x3FF)
-      buf.write_uint16(high.to_uint16())
-      buf.write_uint16(low.to_uint16())
+      buf.write_codeunit(high.to_uint16())
+      buf.write_codeunit(low.to_uint16())
       continue rest
     }
     [..] => abort("Malformed WTF-8 sequence")

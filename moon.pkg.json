@@ -1,7 +1,8 @@
 {
   "import": [
-    "tonyfettes/wtf/wtf16",
+    "tonyfettes/array",
+    "tonyfettes/wtf/internal/codepoint",
     "tonyfettes/wtf/wtf8",
-    "tonyfettes/array"
+    "tonyfettes/wtf/wtf16"
   ]
 }

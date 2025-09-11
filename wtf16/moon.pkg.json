@@ -1,3 +1,6 @@
 {
-  "import": ["tonyfettes/array"]
+  "import": [
+    "tonyfettes/array",
+    "tonyfettes/wtf/internal/codepoint"
+  ]
 }

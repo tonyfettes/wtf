@@ -3,27 +3,40 @@ package "tonyfettes/wtf/wtf8"
 
 import(
   "moonbitlang/core/bytes"
+  "tonyfettes/wtf/internal/codepoint"
 )
 
 // Values
 fn buffer(capacity? : Int) -> Buffer
 
 // Errors
+pub suberror Malformed Int
+impl Show for Malformed
+impl ToJson for Malformed
 
 // Types and methods
 type Buffer
 fn Buffer::capacity(Self) -> Int
 fn Buffer::length(Self) -> Int
+fn Buffer::new(capacity? : Int) -> Self
 fn Buffer::to_wtf8(Self) -> Wtf8
 fn Buffer::write_byte(Self, Byte) -> Unit
 fn Buffer::write_bytes(Self, Bytes) -> Unit
 fn Buffer::write_bytesview(Self, @bytes.View) -> Unit
+fn Buffer::write_codepoint(Self, @codepoint.CodePoint) -> Unit
 
 type Wtf8
+#alias(of_codeunits)
+#as_free_fn
+fn Wtf8::of_bytes(Bytes) -> Self raise Malformed
 #alias(codeunits)
 fn Wtf8::to_bytes(Self) -> Bytes
 fn Wtf8::to_codepoints(Self) -> FixedArray[Int]
+impl Compare for Wtf8
+impl Default for Wtf8
 impl Eq for Wtf8
+impl Hash for Wtf8
+impl Show for Wtf8
 
 // Type aliases
 

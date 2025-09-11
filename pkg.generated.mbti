@@ -2,27 +2,24 @@
 package "tonyfettes/wtf"
 
 import(
+  "tonyfettes/wtf/internal/codepoint"
   "tonyfettes/wtf/wtf16"
   "tonyfettes/wtf/wtf8"
 )
 
 // Values
+fn codepoint(Int) -> @codepoint.CodePoint raise NotACodePoint
+
 fn wtf16_to_wtf8(@wtf16.Wtf16) -> @wtf8.Wtf8
 
 fn wtf8_to_wtf16(@wtf8.Wtf8) -> @wtf16.Wtf16
 
 // Errors
+pub suberror NotACodePoint
 
 // Types and methods
 
 // Type aliases
-pub typealias @wtf16.Wtf16 as Wtf16
-
-pub typealias @wtf16.Buffer as Wtf16Buffer
-
-pub typealias @wtf8.Wtf8 as Wtf8
-
-pub typealias @wtf8.Buffer as Wtf8Buffer
 
 // Traits
 
